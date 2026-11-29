@@ -136,21 +136,81 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const waNumber = '6281336399993';
 
+  // Formulir pendaftaran (dikirim ke WhatsApp admin)
+  const daftarModal = document.getElementById('daftarModal');
+  const daftarForm = document.getElementById('daftarForm');
+  const fPaket = document.getElementById('fPaket');
+  const fPass = document.getElementById('fPass');
+
+  function openDaftar(paket) {
+    if (paket && [...fPaket.options].some(o => o.value === paket)) {
+      fPaket.value = paket;
+    }
+    daftarModal.hidden = false;
+    document.getElementById('fNama').focus();
+  }
+
+  function closeDaftar() {
+    daftarModal.hidden = true;
+  }
+
   document.querySelectorAll('.btn-daftar').forEach(btn => {
     btn.addEventListener('click', function () {
-      const paket = this.dataset.paket || 'Paket Internet';
-      const msg = encodeURIComponent(
-        `Halo Rekamaya, saya ingin mendaftar ${paket}. Mohon informasi lebih lanjut. 🙏`
-      );
-      window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank');
+      openDaftar(this.dataset.paket);
     });
   });
 
-  document.querySelectorAll('.btn-wa-float, .btn-wa').forEach(btn => {
+  document.getElementById('fPassToggle').addEventListener('click', function () {
+    const show = fPass.type === 'password';
+    fPass.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Sembunyikan' : 'Lihat';
+  });
+
+  daftarForm.querySelectorAll('.admin-choice').forEach(btn => {
+    btn.addEventListener('click', function () {
+      if (fPass.value.length < 8) {
+        fPass.setCustomValidity('Password minimal 8 karakter');
+      } else {
+        fPass.setCustomValidity('');
+      }
+      if (!daftarForm.reportValidity()) return;
+
+      const val = id => document.getElementById(id).value.trim();
+      const msg = [
+        'Halo Rekamaya, saya ingin mendaftar internet.',
+        '',
+        `Nama: ${val('fNama')}`,
+        `Alamat: ${val('fAlamat')}`,
+        `No. HP: ${val('fHp')}`,
+        `Paket: ${fPaket.value}`,
+        `Username WiFi: ${val('fUser')}`,
+        `Password: ${fPass.value}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${this.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+      daftarForm.reset();
+      fPass.type = 'password';
+      document.getElementById('fPassToggle').textContent = 'Lihat';
+      closeDaftar();
+    });
+  });
+
+  fPass.addEventListener('input', () => fPass.setCustomValidity(''));
+
+  document.getElementById('daftarClose').addEventListener('click', closeDaftar);
+  daftarModal.addEventListener('click', e => {
+    if (e.target === daftarModal) closeDaftar();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDaftar();
+  });
+
+  // Tombol WhatsApp langsung ke Admin 1 / Admin 2
+  document.querySelectorAll('.wa-float[data-wa], .cta-actions [data-wa]').forEach(btn => {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       const msg = encodeURIComponent('Halo Rekamaya, saya ingin bertanya tentang layanan internet. 🙏');
-      window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank');
+      window.open(`https://wa.me/${this.dataset.wa}?text=${msg}`, '_blank');
     });
   });
 

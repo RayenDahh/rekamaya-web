@@ -99,19 +99,17 @@ img {
 }
 
 .nav-logo-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: var(--gradient);
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.nav-logo-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: white;
+.nav-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .nav-logo-text {
@@ -965,19 +963,17 @@ footer {
 }
 
 .footer-logo-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--gradient);
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.footer-logo-icon svg {
-  width: 18px;
-  height: 18px;
-  fill: white;
+.footer-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .footer-brand strong {
@@ -1124,11 +1120,18 @@ footer {
   color: var(--text-primary);
 }
 
-.wa-float {
+.wa-float-group {
   position: fixed;
   bottom: 24px;
   right: 24px;
   z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.wa-float {
   background: #25D366;
   color: white;
   border: none;
@@ -1281,10 +1284,176 @@ footer {
     font-size: 14px;
   }
 
-  .wa-float {
+  .wa-float-group {
     bottom: 16px;
     right: 16px;
+  }
+
+  .wa-float {
     padding: 10px 14px;
     font-size: 13px;
   }
+}
+
+
+/* Modal pilih admin */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-modal[hidden] {
+  display: none;
+}
+
+.admin-modal-box {
+  position: relative;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.admin-modal-box h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.admin-modal-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.admin-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 10px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.admin-choice:hover {
+  transform: translateY(-1px);
+}
+
+.admin-choice strong {
+  font-size: 14px;
+}
+
+.admin-choice span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+
+/* Formulir pendaftaran */
+.daftar-box {
+  max-width: 420px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.form-field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.form-field > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text-primary);
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 90px;
+}
+
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--purple-dark);
+  cursor: pointer;
+}
+
+.form-note {
+  font-size: 12px;
+  margin: 4px 0 0 !important;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions .admin-choice {
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
 }
